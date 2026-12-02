@@ -5,3 +5,6 @@ node_modules/
 .expo/
 contracts/openapi/generated/
 .data/
+
+# Preserve the published paired verification ledger bytes.
+verification-step4/LEDGER.md

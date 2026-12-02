@@ -37,7 +37,8 @@ function record(phase: "creating_command" | "applying" = "creating_command") {
       expected_project_revision: 3,
     },
     phase,
-    confirmation_id: phase === "applying" ? "00000000-0000-0000-0000-000000000003" : null,
+    confirmation_id:
+      phase === "applying" ? "00000000-0000-0000-0000-000000000003" : null,
   };
 }
 
@@ -49,9 +50,9 @@ describe("Shopping source-task recovery state", () => {
   });
 
   it("keeps the same command and body after a create timeout", () => {
-    expect(phaseAfterTaskFailure("creating_command", new TypeError("timeout"))).toBe(
-      "creating_command",
-    );
+    expect(
+      phaseAfterTaskFailure("creating_command", new TypeError("timeout")),
+    ).toBe("creating_command");
   });
 
   it("retries an ambiguous submission with the existing command identity", () => {
@@ -61,7 +62,9 @@ describe("Shopping source-task recovery state", () => {
   });
 
   it("treats definitive validation rejection as terminal", () => {
-    expect(phaseAfterTaskFailure("validating", { status: 409 })).toBe("terminal");
+    expect(phaseAfterTaskFailure("validating", { status: 409 })).toBe(
+      "terminal",
+    );
     expect(phaseForTaskStatus("rejected")).toBe("terminal");
   });
 
