@@ -1,6 +1,6 @@
 # Current implementation state — Health
 
-Updated 2026-10-14. This is the living delivery boundary. Code, contracts,
+Updated 2026-12-02. This is the living delivery boundary. Code, contracts,
 migrations and tests take precedence over plans. The stabilization patch is based
 on `7fb84c76217c772b2bce6715744b8294afafa771`; final commit/source identity and exact checks are recorded in the
 [verification record](stabilization-2026-10-14.md). Independent final review and
@@ -8,7 +8,7 @@ external acceptance remain open.
 
 ## Private synthetic dispatch
 
-The isolated fixture verifies the original R5 receipts and the negotiated dispatch envelope, checks the Firebase/PAS enrollment and both source consents, and journals the confirmed original key before one submission. Recovery uses authenticated original-key reads, checks terminal expiry at publication, and retains contradictory evidence as a one-way quarantine. The native PostgreSQL dispatch, wire and R5 review suite passed 32 tests. Ordinary startup keeps dispatch disabled. PAS+Health paired and external acceptance remain pending.
+The isolated fixture verifies the original R5 receipts and the negotiated dispatch envelope, checks the Firebase/PAS enrollment and both source consents, and journals the confirmed original key before one submission. Recovery uses authenticated original-key reads, checks terminal expiry at publication, and retains contradictory evidence as a one-way quarantine. The native PostgreSQL dispatch, wire and R5 review suite passed 32 tests. Ordinary startup keeps dispatch disabled. The existing paired synthetic fixture completed 26 native cases in the December verification. Hosted and independent acceptance remain open. The portable timezone fallback repairs the two baseline API CI failures. [Verification](implementation/evidence/2026-12-02-timezone-fallback.md)
 
 ## Implemented locally
 
